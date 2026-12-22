@@ -14,12 +14,6 @@ Para adicionar ao projeto, execute o comando:
 npm i -D barso
 ```
 
-Para utilizar a CLI, instale globalmente com o comando:
-
-```bash
-npm i -g barso
-```
-
 ## Configuração
 
 No diretório raiz do projeto, adicione os respectivos arquivos de configuração de cada ferramenta utilizando as exportações da biblioteca `barso`.
