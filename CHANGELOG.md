@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.9.0](https://github.com/aprendendofelipe/barso/compare/barso-v0.8.0...barso-v0.9.0) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* jsdom is no longer included as a dependency of barso. Projects that use the jsdom test environment must install jsdom directly.
+
+### Features
+
+* move shared tooling and plugins to peerDependencies ([87331cd](https://github.com/aprendendofelipe/barso/commit/87331cd68c6988ba6920fdad629146260b97e84e))
+* remove jsdom dependency ([128692b](https://github.com/aprendendofelipe/barso/commit/128692b0fc8f077d108dbe83a7abb0824f3528f1))
+
+
+### Bug Fixes
+
+* **tester:** run vitest directly via node instead of npx ([3df138e](https://github.com/aprendendofelipe/barso/commit/3df138ed8cc2640916efbb7f276a4a988ac88636))
+
 ## [0.8.0](https://github.com/aprendendofelipe/barso/compare/barso-v0.7.1...barso-v0.8.0) (2026-09-11)
 
 
