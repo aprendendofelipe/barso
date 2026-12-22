@@ -14,6 +14,7 @@ jobs:
         node:
           - version: 22
           - version: 24
+          - version: 26
         os:
           - ubuntu-latest
           - windows-latest
@@ -23,22 +24,22 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           version: 12
 
       - name: Install Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node.version }}
 
       - name: Install dependencies
         run: pnpm install
 
-      - name: Check for uncommitted changes after npm install
+      - name: Check for uncommitted changes after pnpm install
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git status --porcelain
@@ -50,7 +51,7 @@ jobs:
         shell: bash
         if: runner.os != 'Windows'
 
-      - name: Check for uncommitted changes after npm install (Windows)
+      - name: Check for uncommitted changes after pnpm install (Windows)
         run: |
           $status = git status --porcelain
           if ($status) {
