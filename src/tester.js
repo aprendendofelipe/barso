@@ -1,4 +1,6 @@
 import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+import path from 'node:path';
 
 import { ask } from './ask.js';
 import { getMode } from './envs.js';
@@ -44,18 +46,28 @@ export async function confirmEnvMode(mode) {
   return envMode;
 }
 
-export function getSpawnTarget(options = {}) {
-  const vitestArgs = getArgs(options);
-
-  if (process.platform === 'win32') {
-    return { command: 'cmd.exe', args: ['/c', 'npx', ...vitestArgs] };
+export function resolveVitestBin() {
+  let pkgPath;
+  try {
+    pkgPath = createRequire(path.join(process.cwd(), 'package.json')).resolve('vitest/package.json');
+  } catch {
+    pkgPath = createRequire(import.meta.url).resolve('vitest/package.json');
   }
 
-  return { command: 'npx', args: vitestArgs };
+  const pkg = createRequire(import.meta.url)(pkgPath);
+  const binRel = typeof pkg.bin === 'string' ? pkg.bin : pkg.bin.vitest;
+  return path.resolve(path.dirname(pkgPath), binRel);
+}
+
+export function getSpawnTarget(options = {}) {
+  return {
+    command: process.execPath,
+    args: [resolveVitestBin(), ...getArgs(options)],
+  };
 }
 
 export function getArgs(options = {}) {
-  const args = ['vitest'];
+  const args = [];
   if (!options.watch) args.push('run');
   if (Array.isArray(options.args)) args.push(...options.args);
   return args;
