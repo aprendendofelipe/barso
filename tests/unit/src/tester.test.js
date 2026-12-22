@@ -1,6 +1,6 @@
 import * as question from 'src/ask';
 import { logger } from 'src/index.js';
-import { confirmEnvMode, getArgs, getSpawnTarget, run, test, watch } from 'src/tester';
+import { confirmEnvMode, getArgs, getSpawnTarget, resolveVitestBin, run, test, watch } from 'src/tester';
 
 describe('tester', () => {
   beforeAll(() => {
@@ -120,19 +120,11 @@ describe('tester', () => {
   });
 
   describe('getArgs', () => {
-    it('should always return "vitest" as the first item', () => {
-      expect(getArgs()[0]).toBe('vitest');
-      expect(getArgs({ watch: false })[0]).toBe('vitest');
-      expect(getArgs({ watch: true })[0]).toBe('vitest');
-      expect(getArgs({ args: ['--coverage'] })[0]).toBe('vitest');
-      expect(getArgs({ args: ['arg1', 'arg2'] })[0]).toBe('vitest');
-    });
-
     it('should return "run" only when watch option is not true', () => {
-      expect(getArgs({ watch: true })).toStrictEqual(['vitest']);
+      expect(getArgs({ watch: true })).toStrictEqual([]);
 
-      expect(getArgs({ watch: false })).toStrictEqual(['vitest', 'run']);
-      expect(getArgs()).toStrictEqual(['vitest', 'run']);
+      expect(getArgs({ watch: false })).toStrictEqual(['run']);
+      expect(getArgs()).toStrictEqual(['run']);
     });
 
     it('should forward any vitest arguments provided in args', () => {
@@ -140,45 +132,26 @@ describe('tester', () => {
         args: ['--coverage', '--reporter agent', '-t', 'somePattern'],
       });
 
-      expect(args[0]).toBe('vitest');
-      expect(args).toContain('--coverage');
-      expect(args).toContain('--reporter agent');
-      expect(args).toContain('-t');
-      expect(args).toContain('somePattern');
+      expect(args).toStrictEqual(['run', '--coverage', '--reporter agent', '-t', 'somePattern']);
     });
 
     it('should not include extra arguments when args is empty or absent', () => {
-      expect(getArgs({ args: [] })).toStrictEqual(['vitest', 'run']);
-      expect(getArgs()).toStrictEqual(['vitest', 'run']);
+      expect(getArgs({ args: [] })).toStrictEqual(['run']);
+      expect(getArgs()).toStrictEqual(['run']);
     });
   });
 
   describe('getSpawnTarget', () => {
-    beforeAll(() => {
-      vi.unstubAllGlobals();
-    });
+    it('should return process.execPath with resolved vitest bin and args', () => {
+      const vitestBin = resolveVitestBin();
 
-    it('should return "cmd.exe" with ["/c", "npx", ...] args on Windows', () => {
-      vi.stubGlobal('process', { ...process, platform: 'win32' });
       expect(getSpawnTarget({ watch: false })).toStrictEqual({
-        command: 'cmd.exe',
-        args: ['/c', 'npx', 'vitest', 'run'],
+        command: process.execPath,
+        args: [vitestBin, 'run'],
       });
       expect(getSpawnTarget({ watch: true })).toStrictEqual({
-        command: 'cmd.exe',
-        args: ['/c', 'npx', 'vitest'],
-      });
-    });
-
-    it.each(['linux', 'darwin'])('should return "npx" with vitest args on "%s"', (platform) => {
-      vi.stubGlobal('process', { ...process, platform });
-      expect(getSpawnTarget({ watch: false })).toStrictEqual({
-        command: 'npx',
-        args: ['vitest', 'run'],
-      });
-      expect(getSpawnTarget({ watch: true })).toStrictEqual({
-        command: 'npx',
-        args: ['vitest'],
+        command: process.execPath,
+        args: [vitestBin],
       });
     });
   });
