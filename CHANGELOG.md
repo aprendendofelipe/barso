@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.1](https://github.com/aprendendofelipe/barso/compare/barso-v0.9.0...barso-v0.9.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** move eslint-plugin-react and eslint-plugin-github to dependencies ([b5dfd70](https://github.com/aprendendofelipe/barso/commit/b5dfd703c0ab7f8c071d71b83391bd9e3293e816))
+* **eslint:** prioritize typescript import resolver over node ([50f23a8](https://github.com/aprendendofelipe/barso/commit/50f23a88113d92375da2d5a552a9d7917f3d13a5))
+
 ## [0.9.0](https://github.com/aprendendofelipe/barso/compare/barso-v0.8.0...barso-v0.9.0) (2026-12-22)
 
 
