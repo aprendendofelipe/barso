@@ -21,11 +21,11 @@ const config = defineConfig([
         version: '19',
       },
       'import/resolver': {
-        node: {
-          paths: ['.'],
-        },
         typescript: {
           project: ['jsconfig.json', 'tsconfig.json'],
+        },
+        node: {
+          paths: ['.'],
         },
       },
       'import/parsers': {
