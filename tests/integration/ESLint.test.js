@@ -10,7 +10,7 @@ describe('ESLint', () => {
   });
 
   it('should pass ESLint for all files', () => {
-    const result = execSync('npx eslint .').toString().trim();
+    const result = execSync('pnpm exec eslint .').toString().trim();
     expect(result).toBe('');
   });
 });
